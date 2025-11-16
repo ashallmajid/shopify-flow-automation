@@ -1,0 +1,57 @@
+
+
+{
+  "customer": {
+    "first_name": "{{refund.order.customer.firstName}}",
+    "last_name": "{{refund.order.customer.lastName}}",
+    "email": "{{refund.order.customer.email}}",
+    "phone": "{{refund.order.customer.phone | replace: '+', ''}}",
+    "customer_id": "{{refund.order.customer.id | split: '/' | last }}",
+    "customer_total_spent": "{{refund.order.customer.totalSpent}}",
+    "customer_orders_count": "{{refund.order.customer.ordersCount}}"
+  },
+  "refund_id": "{{refund.id | split: '/' | last }}",
+  "transaction_id": "{{refund.order.id | split: '/' | last }}",
+  "refund_created_at": "{{refund.createdAt}}",
+  "refund_reason": "{{refund.note}}",
+  "payment_status": "{{refund.order.displayFinancialStatus}}",
+  "payment_method": "{{refund.order.paymentGatewayNames | join: ', '}}",
+  "order_tags": "{{refund.order.tags | join: ', '}}",
+ 
+  "items": [
+    {% for line_item in refund.refundLineItems %}
+    {
+      "item_id": "{{line_item.lineItem.product.id | split: '/' | last }}",
+      "sku": "{{line_item.lineItem.sku}}",
+      "price": "{{line_item.lineItem.originalUnitPrice}}",
+      "item_variant": "{{line_item.lineItem.variant.id | split: '/' | last }}",
+      "item_name": "{{line_item.lineItem.product.title}}",
+      "item_category": "{{line_item.lineItem.product.productType}}",
+      "quantity": "{{line_item.quantity}}",
+      "discount": "{{line_item.lineItem.totalDiscount}}"
+    }{% if forloop.last == false %},{% endif %}
+    {% endfor %}
+  ],
+
+  "shipping_address": {
+    "first_name": "{{refund.order.shippingAddress.firstName}}",
+    "last_name": "{{refund.order.shippingAddress.lastName}}",
+    "address1": "{{refund.order.shippingAddress.address1}}",
+    "address2": "{{refund.order.shippingAddress.address2}}",
+    "city": "{{refund.order.shippingAddress.city}}",
+    "state": "{{refund.order.shippingAddress.provinceCode}}",
+    "country": "{{refund.order.shippingAddress.countryCodeV2}}",
+    "zip": "{{refund.order.shippingAddress.zip}}"
+  },
+
+  "billing_address": {
+    "first_name": "{{refund.order.billingAddress.firstName}}",
+    "last_name": "{{refund.order.billingAddress.lastName}}",
+    "address1": "{{refund.order.billingAddress.address1}}",
+    "address2": "{{refund.order.billingAddress.address2}}",
+    "city": "{{refund.order.billingAddress.city}}",
+    "state": "{{refund.order.billingAddress.provinceCode}}",
+    "country": "{{refund.order.billingAddress.countryCodeV2}}",
+    "zip": "{{refund.order.billingAddress.zip}}"
+  }
+}
